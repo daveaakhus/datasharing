@@ -1,0 +1,28 @@
+{
+  "name": "summer-camp-planner",
+  "version": "1.0.0",
+  "description": "A comprehensive summer camp planning app for families to coordinate schedules and find the best camps",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "client": "cd client && npm start",
+    "dev:all": "concurrently \"npm run dev\" \"npm run client\"",
+    "build": "cd client && npm run build",
+    "init-db": "node server/initDatabase.js"
+  },
+  "keywords": ["summer-camp", "planner", "schedule", "coordination"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sqlite3": "^5.1.6",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.2"
+  }
+}
