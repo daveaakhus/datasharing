@@ -5,6 +5,7 @@ import FamilyProfile from './components/FamilyProfile';
 import CampBrowser from './components/CampBrowser';
 import Recommendations from './components/Recommendations';
 import Schedule from './components/Schedule';
+import AdminCamps from './components/AdminCamps';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
@@ -138,6 +139,12 @@ function App() {
             >
               Schedule
             </button>
+            <button
+              className={currentView === 'admin' ? 'active' : ''}
+              onClick={() => setCurrentView('admin')}
+            >
+              Admin: Camps
+            </button>
           </nav>
         </div>
       </header>
@@ -163,6 +170,9 @@ function App() {
         )}
         {currentView === 'schedule' && (
           <Schedule family={selectedFamily} />
+        )}
+        {currentView === 'admin' && (
+          <AdminCamps />
         )}
       </div>
     </div>

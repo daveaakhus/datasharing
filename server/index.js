@@ -182,6 +182,34 @@ app.get('/api/camps/:id', async (req, res) => {
   }
 });
 
+// Create camp
+app.post('/api/camps', async (req, res) => {
+  try {
+    const {
+      name, organization, description, address, city, state, zip_code,
+      latitude, longitude, website, phone, age_min, age_max,
+      cost_per_week, activities, category
+    } = req.body;
+
+    const result = await db.run(
+      `INSERT INTO camps (
+        name, organization, description, address, city, state, zip_code,
+        latitude, longitude, website, phone, age_min, age_max,
+        cost_per_week, activities, category
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        name, organization, description, address, city || 'Oakland', state || 'CA', zip_code,
+        latitude, longitude, website, phone, age_min, age_max,
+        cost_per_week, activities, category
+      ]
+    );
+
+    res.json({ id: result.id, message: 'Camp created successfully' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Get camp sessions
 app.get('/api/camps/:campId/sessions', async (req, res) => {
   try {
