@@ -71,14 +71,24 @@ function FamilyProfile({ family, onUpdate }) {
   const handleSaveFamily = async (e) => {
     e.preventDefault();
     try {
+      // Clean up data - convert empty strings to null for numeric fields
+      const cleanedData = {
+        ...familyData,
+        max_drive_time: familyData.max_drive_time || null,
+        budget_per_week: familyData.budget_per_week || null,
+        latitude: familyData.latitude || null,
+        longitude: familyData.longitude || null,
+        zip_code: familyData.zip_code || null
+      };
+
       if (family) {
         // Update existing family
-        await axios.put(`${API_URL}/families/${family.id}`, familyData);
+        await axios.put(`${API_URL}/families/${family.id}`, cleanedData);
         setMessage('Family updated successfully!');
         setIsEditing(false);
       } else {
         // Create new family
-        const response = await axios.post(`${API_URL}/families`, familyData);
+        const response = await axios.post(`${API_URL}/families`, cleanedData);
         setMessage('Family created successfully!');
       }
 
@@ -90,7 +100,7 @@ function FamilyProfile({ family, onUpdate }) {
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
       console.error('Error saving family:', error);
-      setMessage('Error saving family');
+      setMessage('Error saving family: ' + (error.response?.data?.error || error.message));
     }
   };
 
